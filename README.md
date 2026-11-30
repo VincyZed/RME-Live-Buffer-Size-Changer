@@ -56,8 +56,6 @@ Usage with FL Studio:
 3. A terminal appears with the different buffer-size options. Press a number key to make a selection, or use Up/Down and Enter. Press Esc to cancel.
 4. Wait about a second for the process to complete, click somewhere in FL to re-focus the window, then disable Auto Close in FL Studio afterward if you want it off.
 
-Buffer sizes offered by the tested driver: 48, 64, 96, 128, 256, 512, 1024, 2048 samples. The menu is built from the live control, so other driver versions show their own values.
-
 ## Commands
 
 | Command | Purpose |
