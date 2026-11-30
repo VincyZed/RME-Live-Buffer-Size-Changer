@@ -1,27 +1,27 @@
 # RME Live Buffer Size Changer
 
-A one-command Windows tool for RME interfaces (USB driver) that repairs WDM audio after an ASIO buffer-size change while a DAW is opened. Designed to be bound to a hotkey (for example, AutoHotKey).
+A one-command Windows tool for USB RME audio interfaces that repairs WDM audio after an ASIO buffer-size change while a DAW is opened. Designed to be bound to a hotkey (for example, AutoHotKey).
 This tool has been written for my personal use and provided as-is.
 
 ## Why this tool exists
 
-RME audio interfaces can be used through two driver stacks at the same time:
+On Windows, RME audio interfaces can be used through two driver stacks at the same time:
 
 - **ASIO** for DAWs and some other specialized audio applications, such as RME's own DigiCheck NG (more on that later)
 - **WDM** for everything else: browsers, YouTube, Discord, system sounds, etc.
 
-Because of the way the RME drivers are built, buffer-size changes on the ASIO side do not result in a device/driver reset. This means that if WDM client are active while a buffer size change happens, either the ASIO application, or most likely WDM client applications, will suffer from playback and buffer mismatch issues.
+Because of the way the RME drivers are built, buffer-size changes on the ASIO side do not result in a device/driver reset. This means that if WDM client are active while a buffer size change happens, either the ASIO application, or most likely WDM client applications will suffer from playback and buffer mismatch issues.
 
 ### Manual workaround
 
 In FL Studio, there is a sequence of steps that can be done to get around this problem while not needing to restart the DAW or reload a project:
-- Close other applications that use the ASIO driver (in my case, I usually have DigiCheck NG opened while in FL)
-- Open FL's audio settings and enable "Auto Close" so it lets go of the ASIO driver when unfocused. At this point, there should be no remaining process binded to the ASIO driver.
-- Open the RME ASIO driver settings
-- Set the buffer size to your desired value
-- Change the sample rate to a different value (in my case I usually set it from 44.1 Khz to 48 Khz)
-- Click OK to close the ASIO driver settings
-- Click somewhere in FL Studio so it refocuses and re-connects to the driver. The project's sample rate is still set at 44.1 Khz, so the interface's sample rate will be set back to 44.1 Khz.
+1. Close other applications that use the ASIO driver (in my case, I usually have DigiCheck NG opened while in FL)
+2. Open FL's audio settings and enable "Auto Close" so it lets go of the ASIO driver when unfocused. At this point, there should be no remaining process binded to the ASIO driver.
+3. Open the RME ASIO driver settings
+4. Set the buffer size to your desired value
+5. Change the sample rate to a different value (in my case I usually set it from 44.1 Khz to 48 Khz)
+6. Click OK to close the ASIO driver settings
+7. Click somewhere in FL Studio so it refocuses and re-connects to the driver. The project's sample rate is still set at 44.1 Khz, so the interface's sample rate will be set back to 44.1 Khz.
 
 This series of steps is cumbersome to go through.
 
@@ -31,7 +31,7 @@ This series of steps is cumbersome to go through.
 1. Opens a terminal window with a menu of the buffer sizes the driver actually offers. Opening this window also removes focus from FL Studio, which is what triggers Auto Close to detach from the ASIO driver. The user is able to then directly select the buffer size they want.
 2. Terminates **all** `digicheck.exe` processes (DigiCheck holds the ASIO driver).
 3. Opens or reuses **Fireface USB Settings** and waits until the sample-rate and buffer fields become editable.
-4. Applies the selected buffer size.
+4. Gets the available buffer sizes for this interface model, displays and applies the selected value.
 5. Steps the sample rate up by one listed value and clicks **OK**. RME tears down and rebuilds its WDM devices on that change.
 6. Reopens the same DigiCheck instances that were previously running (if any of them were) from the same executable path.
 7. Closes the console on success.
@@ -43,18 +43,18 @@ This series of steps is cumbersome to go through.
 - The RME control panel at `C:\Program Files\RME\Fireface\firefaceusb_x64.exe`
 - Windows PowerShell 5.1 or later
 - FL Studio with **Auto Close** enabled while the tool runs. Other DAWs should be compatible when running this tool without having to close them first, as long as they have a way to temporarily suspend their ASIO connection.
-- No other ASIO client application holding the driver.
+- No other ASIO client application holding the driver
 
 ## Install and use
 
-Copy the three files in this folder anywhere, then either double-click `Reset Rme Wdm.cmd` or set a hotkey/macro to launch it.
+Clone this repository, then either double-click `Reset Rme Wdm.cmd` or set a hotkey/macro to launch it.
 
 Usage with FL Studio:
 
-1. Open FL Studio audio settings and enable **Auto Close** if not already enabled.
+1. Open FL Studio's audio settings and enable **Auto Close** if not already on.
 2. Run `Reset Rme Wdm.cmd` (or press your hotkey).
 3. A terminal appears with the different buffer-size options. Press a number key to make a selection, or use Up/Down and Enter. Press Esc to cancel.
-4. Wait about a second for the process to complete, then disable Auto Close in FL Studio afterward if you want it off.
+4. Wait about a second for the process to complete, click somewhere in FL to re-focus the window, then disable Auto Close in FL Studio afterward if you want it off.
 
 Buffer sizes offered by the tested driver: 48, 64, 96, 128, 256, 512, 1024, 2048 samples. The menu is built from the live control, so other driver versions show their own values.
 
