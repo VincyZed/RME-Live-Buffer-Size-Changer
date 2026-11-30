@@ -19,9 +19,9 @@ In FL Studio, there is a sequence of steps that can be done to get around this p
 2. Open FL's audio settings and enable "Auto Close" so it lets go of the ASIO driver when unfocused. At this point, there should be no remaining process binded to the ASIO driver.
 3. Open the RME ASIO driver settings
 4. Set the buffer size to your desired value
-5. Change the sample rate to a different value (in my case I usually set it from 44.1 Khz to 48 Khz)
+5. Change the sample rate to a different value (in my case I usually set it from 44.1 kHz to 48 kHz)
 6. Click OK to close the ASIO driver settings
-7. Click somewhere in FL Studio so it refocuses and re-connects to the driver. The project's sample rate is still set at 44.1 Khz, so the interface's sample rate will be set back to 44.1 Khz.
+7. Click somewhere in FL Studio so it refocuses and re-connects to the driver. The project's sample rate is still set at 44.1 kHz, so the interface's sample rate will be set back to 44.1 kHz.
 
 This series of steps is cumbersome to go through.
 
