@@ -16,7 +16,7 @@ Because of the way the RME drivers are built, buffer-size changes on the ASIO si
 
 In FL Studio, there is a sequence of steps that can be done to get around this problem while not needing to restart the DAW or reload a project:
 1. Close other applications that use the ASIO driver (in my case, I usually have DigiCheck NG opened while in FL)
-2. Open FL's audio settings and enable "Auto Close" so it lets go of the ASIO driver when unfocused. At this point, there should be no remaining process binded to the ASIO driver.
+2. Open FL's audio settings and enable "Auto Close" so it lets go of the ASIO driver when unfocused. At this point, there should be no remaining process bound to the ASIO driver.
 3. Open the RME ASIO driver settings
 4. Set the buffer size to your desired value
 5. Change the sample rate to a different value (in my case I usually set it from 44.1 kHz to 48 kHz)
@@ -31,8 +31,8 @@ This series of steps is cumbersome to go through.
 1. Opens a terminal window with a menu of the buffer sizes the driver actually offers. Opening this window also removes focus from FL Studio, which is what triggers Auto Close to detach from the ASIO driver. The user is able to then directly select the buffer size they want.
 2. Terminates **all** `digicheck.exe` processes (DigiCheck holds the ASIO driver).
 3. Opens or reuses **Fireface USB Settings** and waits until the sample-rate and buffer fields become editable.
-4. Gets the available buffer sizes for this interface model, displays and applies the selected value.
-5. Steps the sample rate up by one listed value and clicks **OK**. RME tears down and rebuilds its WDM devices on that change.
+4. Displays available sample rates and applies the selected value.
+5. Steps the sample rate up by one listed value and clicks **OK**. The driver tears down and rebuilds its WDM devices on that change.
 6. Reopens the same DigiCheck instances that were previously running (if any of them were) from the same executable path.
 7. Closes the console on success.
 
@@ -79,8 +79,7 @@ Switches:
 - Enumerates combo items with `CB_GETCOUNT`, `CB_GETCURSEL`, and `CB_GETLBTEXT` Win32 messages.
 - Opens the dropdown using the control's style: the sample-rate combo is editable and needs a click on its arrow; the buffer-size combo is a dropdown list and responds to `CB_SHOWDROPDOWN`. Arrow keys change the highlighted item and Enter accepts it.
 - Clicks the dialog's OK button (`BM_CLICK` on control ID 1) as the final commit. Nothing is applied before that; if an error occurs earlier, the dialog is cancelled.
-- Reacquires combos after the buffer change, because RME recreates the controls and cached handles go stale.
-- Keeps waits to the minimum needed for the UI to process input: there is no fixed sleep after the change. The only waits are for the settings window to appear after launch, for the dropdown to open, and for ASIO to be released.
+- Reacquires combos after the buffer change, because controls are recreated and cached handles go stale.
 
 
 Sample-rate selection is deliberately one step upward, wrapping to the lowest rate at the top of the list. There is no need to switch it back (see last step of [Manual Workaround](#manual-workaround)).
